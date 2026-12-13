@@ -7,8 +7,8 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
 # --- НАСТРОЙКИ ---
-BOT_TOKEN = AAGft4ObmnzSJnLMbJzYF0eZfpNn2B_Hgv4
-YOUR_CHAT_ID = 8200262669
+BOT_TOKEN = "AAGft4ObmnzSJnLMbJzYF0eZfpNn2B_Hgv4"
+YOUR_CHAT_ID = "8200262669"
 # Ссылку на сервер пока оставь как есть, мы поменяем её позже
 SERVER_URL = "https://твой-сайт.onrender.com" 
 
