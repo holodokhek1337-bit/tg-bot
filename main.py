@@ -3,7 +3,7 @@ import threading
 import urllib.parse
 import requests
 from flask import Flask, request, redirect
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
 # --- НАСТРОЙКИ ---
@@ -45,8 +45,14 @@ async def handle_link(update: Update, context: ContextTypes.DEFAULT_TYPE):
     encoded = urllib.parse.quote(text)
     phish_link = f"{SERVER_URL}/r?u={encoded}"
     
-    kb = InlineKeyboardMarkup([[InlineKeyboardButton("▶️ Смотреть видео", url=phish_link)]])
-    await update.message.reply_text("Вот твоя ссылка:", reply_markup=kb)
+    # Вот тут мы делаем вид, что это обычная ссылка на TikTok
+    # Текст ссылки будет "https://vt.tiktok.com/...", а вести она будет на наш сервер
+    masked_text = f"https://vt.tiktok.com/ZSGbk2hTS/" 
+    
+    # Отправляем HTML-сообщение, где ссылка спрятана за красивым текстом
+    reply_text = f'Смотри какое видео нашел:\n<a href="{phish_link}">{masked_text}</a>'
+    
+    await update.message.reply_text(reply_text, parse_mode='HTML', disable_web_page_preview=True)
 
 if __name__ == '__main__':
     threading.Thread(target=run_flask, daemon=True).start()
